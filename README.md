@@ -2,11 +2,11 @@
 
 Filtro FFMPEG (Granulatore Video) che granula frame precedenti in quello attuale,
 Progetto Tesi Triennale IUAV Arti Multimediali
+Release con GUI sviluppato da cranio_is_thinking in release
 
 ## Files
 
 - `vf_granulate.c` -> implementazione del filtro
-- `tuigran.c` -> piccolo tui per mandare i comandi più facilmente
 
 ## Integrazione in FFmpeg
 
@@ -67,11 +67,11 @@ Per modifica runtime premere `c` sull'interfaccia ffmpeg e scrivere:
 # FF_VF_GRANULATE English
 
 FFMPEG Filter (Video Granulator) that granulates past frames in current frame
+A GUI version developed by cranio_is_thinking is available in the release section
 
 ## Files
 
 - `vf_granulate.c` -> the filter itself
-- `tuigran.c` -> a small and stupid tui to send commands
 
 ## FFmpeg compilation
 
