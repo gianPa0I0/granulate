@@ -1,7 +1,8 @@
 # FF_VF_GRANULATE Italiano
 
 Filtro FFMPEG (Granulatore Video) che granula frame precedenti in quello attuale,
-Progetto Tesi Triennale IUAV Arti Multimediali
+Progetto Tesi Triennale IUAV Arti Multimediali  
+
 Release con GUI sviluppato da cranio_is_thinking in release
 
 ## Files
@@ -66,7 +67,8 @@ Per modifica runtime premere `c` sull'interfaccia ffmpeg e scrivere:
 
 # FF_VF_GRANULATE English
 
-FFMPEG Filter (Video Granulator) that granulates past frames in current frame
+FFMPEG Filter (Video Granulator) that granulates past frames in current frame  
+
 A GUI version developed by cranio_is_thinking is available in the release section
 
 ## Files
