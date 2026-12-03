@@ -18,19 +18,22 @@ Nella root di ffmpeg, mandare comando "./configure" e poi "make".
 
 ## Parametri e utilizzo
 
+`n_grains` : numero di grani per frame (int 0 - UINT_MAX)
+
+`buffer` : numero di frame archiviati nel buffer fifo degli ultimi frame da cui vengono pescati grani (int 1 - 8192)
+
+`delay` : numero di frame per il quale mantenere un delay fisso nel buffer (int 0 default - UINT_MAX)
+
 `mode` : tipo di grani da usare  
     0 = pixel : grani interi (default)  
     1 = interlaced h : grani a righe alterne  
     2 = interlaced v : grani a colonne alterne  
     3 = dither : grani che alternano pixel originali e granulati in modo casuale  
 
-`zoom` : zoom sul grano (int 1 - 256)
-
-`offset_time` : numero di frame per i quali l'offset sul grano zoomato rimane fisso (int 0 - MAX)
-
-`n_grains` : numero di grani per frame (int 0 - MAX)
-
-`buffer` : numero di frame archiviati nel buffer fifo degli ultimi frame da cui vengono pescati grani (int 1 - 8192)
+`ghosting` : divisione dei componenti  
+    0 = no ghosting : nessun ghosting (default)  
+    1 = luma ghosting : solo componente luma usata per granulare  
+    2 = chroma ghosting : solo componente chroma usata per granulare 
 
 `grain_w` : larghezza in pixel di ogni grano (int 0 - 8192)
 
@@ -38,18 +41,13 @@ Nella root di ffmpeg, mandare comando "./configure" e poi "make".
 
 *Se w o h sono a zero, seguiranno le rispettive dimensioni dell'INPUT FILE
 
-`var_size` : larghezza e altezza modificati casualmente, rimanendo nei valori tra 1 e grain_w e grain_h (int 0 - 1)
+`zoom` : zoom sul grano (int 1 - 256)
 
-`ghosting` : divisione dei componenti  
-    0 = no ghosting : nessun ghosting (default)  
-    1 = luma ghosting : solo componente luma usata per granulare  
-    2 = chroma ghosting : solo componente chroma usata per granulare  
+`offset_time` : numero di frame per i quali l'offset sul grano zoomato rimane fisso (int 0 - UINT_MAX) 
 
 `static_grains` : toggle per fissare ogni grano a delle coordinate specifiche (int 0 - 1)
 
-`reset_time` : numero di frame prima del reset delle coordinate fisse (int 0 - MAX)
-
-`delay` : numero di frame per il quale mantenere un delay fisso nel buffer (int 0 default - MAX)
+`reset_time` : numero di frame prima del reset delle coordinate fisse (int 0 - UINT_MAX)
 
 `seed` : seed per AVlfg, quando -1 casuale (-1 - UINT32_MAX - default -1)
 
@@ -84,19 +82,22 @@ Go back to ffmpeg root and send command "./configure" and then "make".
 
 ## Parameters and usage
 
+`n_grains` : number of grains per frame (int 0 - UINT_MAX)
+
+`buffer` : fifo - number of frames archived (int 1 - 8192)
+
+`delay` : number of frames before refresh of fixed buffer delay (int 0 default - UINT_MAX)
+
 `mode` : type of grains  
     0 = pixel : rectangular grains (default)  
     1 = interlaced h : granulates every other line  
     2 = interlaced v : granulates every other column  
     3 = dither : sets random interlacing of granulated pixels and original pixels  
 
-`zoom` : in-grain-zoom (int 1 - 256)
-
-`offset_time` : number of frames before the offset of the zoom is reset (int 0 - MAX)  
-
-`n_grains` : number of grains per frame (int 0 - MAX)  
-
-`buffer` : fifo - number of frames archived (int 1 - 8192)
+`ghosting` : isolate components  
+    0 = no ghosting : no ghosting (default)  
+    1 = luma ghosting : only luma granulation  
+    2 = chroma ghosting : only chroma granulation  
 
 `grain_w` : width of each grains in pixels (int 0 - 8192)
 
@@ -104,18 +105,13 @@ Go back to ffmpeg root and send command "./configure" and then "make".
 
 *When w or h are set to zero, they will follow the respective size of the INPUT FILE
 
-`var_size` : toggle random grain size, uses width and height as max value (int 0 - 1)
+`zoom` : in-grain-zoom (int 1 - 256)
 
-`ghosting` : isolate components  
-    0 = no ghosting : no ghosting (default)  
-    1 = luma ghosting : only luma granulation  
-    2 = chroma ghosting : only chroma granulation  
+`offset_time` : number of frames before the offset of the zoom is reset (int 0 - UINT_MAX)
 
 `static_grains` : toggle to fix each grain to specific coordinates (int 0 - 1)
 
-`reset_time` : number of frames before the fixed grain position is reset (int 0 - MAX)
-
-`delay` : number of frames before refresh of fixed buffer delay (int 0 default - MAX)
+`reset_time` : number of frames before the fixed grain position is reset (int 0 - UINT_MAX)
 
 `seed` : set seed for AVlfg, random when -1 (-1 - UINT32_MAX, default -1)
 
