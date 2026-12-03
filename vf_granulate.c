@@ -40,9 +40,9 @@
 #include <string.h>
 
 #define N_RGB_PLANES 3
-#define RGB_R_OFFSET 0
-#define RGB_G_OFFSET 1
-#define RGB_B_OFFSET 2
+#define RGB_0_OFFSET 0
+#define RGB_1_OFFSET 1
+#define RGB_2_OFFSET 2
 
 typedef enum FilterMode {
     MODE_PIXELS,
@@ -349,12 +349,12 @@ static void copy_grain_RGB(AVFrame *dst, const AVFrame *src, int sx, int sy, int
         d_row_offset = dy + row;
         s_row_offset = sy + row / zoom;
         for (int col = 0; col < grain_w; col += col_step) {
-            d1_col_offset = (dx + col) * N_RGB_PLANES + RGB_R_OFFSET;
-            s1_col_offset = (sx + col / zoom) * N_RGB_PLANES + RGB_R_OFFSET;
-            d2_col_offset = (dx + col) * N_RGB_PLANES + RGB_G_OFFSET;
-            s2_col_offset = (sx + col / zoom) * N_RGB_PLANES + RGB_G_OFFSET;
-            d3_col_offset = (dx + col) * N_RGB_PLANES + RGB_B_OFFSET;
-            s3_col_offset = (sx + col / zoom) * N_RGB_PLANES + RGB_B_OFFSET;
+            d1_col_offset = (dx + col) * N_RGB_PLANES + RGB_0_OFFSET;
+            s1_col_offset = (sx + col / zoom) * N_RGB_PLANES + RGB_0_OFFSET;
+            d2_col_offset = (dx + col) * N_RGB_PLANES + RGB_1_OFFSET;
+            s2_col_offset = (sx + col / zoom) * N_RGB_PLANES + RGB_1_OFFSET;
+            d3_col_offset = (dx + col) * N_RGB_PLANES + RGB_2_OFFSET;
+            s3_col_offset = (sx + col / zoom) * N_RGB_PLANES + RGB_2_OFFSET;
             if (mode != MODE_DITHER) {
                 if (!ghosting) {
                     copy_px_data0(dst, src, d_row_offset, s_row_offset, d1_col_offset, s1_col_offset);
